@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>端午安康</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;overflow-x:hidden;background:#1a0a0a}
+.scene{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(170deg,#2d0b0b 0%,#1a3a1a 40%,#0a2a2a 70%,#1a1a3a 100%);overflow:hidden}
+.river{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(180deg,rgba(30,80,120,.3),rgba(20,60,100,.6));border-top:2px solid rgba(100,180,220,.2)}
+.wave{position:absolute;width:200%;height:100%;bottom:0;left:-50%;animation:wave 8s ease-in-out infinite}
+.wave:nth-child(2){animation-delay:-3s;opacity:.5}
+@keyframes wave{0%,100%{transform:translateX(0) scaleY(1)}50%{transform:translateX(-5%) scaleY(1.1)}}
+.lantern{position:absolute;width:30px;height:40px;animation:sway 3s ease-in-out infinite}
+.lantern::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:8px;background:#8B4513}
+.lantern::after{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:24px;height:30px;background:radial-gradient(ellipse,#ff4444,#cc0000);border-radius:50% 50% 45% 45%;box-shadow:0 0 20px rgba(255,68,68,.5)}
+.lantern:nth-child(1){top:8%;left:12%;animation-delay:0s}
+.lantern:nth-child(2){top:5%;right:15%;animation-delay:-1s}
+.lantern:nth-child(3){top:15%;left:75%;animation-delay:-2s}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.boat{position:absolute;bottom:22%;font-size:60px;animation:float 3s ease-in-out infinite,zigzag 12s linear infinite}
+.boat.left{left:-80px}
+.boat.right{right:-80px;transform:scaleX(-1)}
+.boat.right{animation:float 3s ease-in-out infinite,zigzagR 14s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes zigzag{0%{left:-80px}100%{left:110%}}
+@keyframes zigzagR{0%{right:-80px}100%{right:110%}}
+.zongzi{position:absolute;font-size:28px;animation:fall linear infinite;opacity:.7}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0deg);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
+.card{position:relative;z-index:10;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,200,100,.2);border-radius:20px;padding:36px 28px;margin:20px;text-align:center;max-width:360px;animation:cardIn 1s ease-out}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card .icon{font-size:64px;margin-bottom:16px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.card h1{font-size:28px;background:linear-gradient(135deg,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;font-weight:700;letter-spacing:4px}
+.card .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,#ffd700,transparent);margin:16px auto}
+.card p{color:rgba(255,255,255,.85);font-size:15px;line-height:1.8;margin-bottom:8px}
+.card .poem{color:rgba(255,215,0,.8);font-size:14px;line-height:2;margin:12px 0;font-style:italic}
+.card .wishes{background:linear-gradient(135deg,rgba(255,68,68,.15),rgba(255,165,0,.15));border-radius:12px;padding:16px;margin-top:12px}
+.card .wishes p{color:rgba(255,255,255,.9);font-size:14px;line-height:2}
+.stamp{display:inline-block;margin-top:16px;padding:6px 16px;border:2px solid rgba(255,68,68,.6);border-radius:4px;color:rgba(255,68,68,.8);font-size:13px;letter-spacing:2px;transform:rotate(-5deg)}
+.firework{position:absolute;width:4px;height:4px;border-radius:50%;animation:firework 1.5s ease-out forwards}
+@keyframes firework{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0)}}
+.spark{position:absolute;border-radius:50%;pointer-events:none;animation:spark 1s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+.footer{position:relative;z-index:10;color:rgba(255,255,255,.4);font-size:11px;margin-top:8px;padding-bottom:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+  <div class="boat left">🛶</div>
+  <div class="boat right">🛶</div>
+  <div class="river">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+  <div class="card">
+    <div class="icon">🐉</div>
+    <h1>端午安康</h1>
+    <div class="divider"></div>
+    <div class="poem">
+      艾叶飘香粽子甜<br>
+      龙舟竞渡水连天<br>
+      五彩丝线系平安<br>
+      一年一岁祝康健
+    </div>
+    <div class="wishes">
+      <p>🌿 愿你粽是快乐，粽是幸福</p>
+      <p>🎋 愿你粽是健康，粽是平安</p>
+      <p>🍃 愿你粽是如意，粽是顺遂</p>
+      <p>🛶 生活如糯米般甜蜜</p>
+      <p>💪 事业如龙舟般破浪</p>
+    </div>
+    <div class="stamp">端午吉祥</div>
+  </div>
+  <div class="footer">— 诚心送上端午祝福 —</div>
+</div>
+<script>
+function createZongzi(){var s=document.createElement('div');s.className='zongzi';s.textContent=['🌿','🍃','🎋','🛶','🐉','⚡'][Math.floor(Math.random()*6)];s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.animationDelay=Math.random()*4+'s';s.style.fontSize=(18+Math.random()*16)+'px';document.getElementById('scene').appendChild(s);s.addEventListener('animationend',function(){s.remove()})}
+setInterval(createZongzi,800);
+for(var i=0;i<6;i++)setTimeout(createZongzi,i*300);
+function createFirework(x,y){var colors=['#ff4444','#ffd700','#ff8c00','#44ff44','#44aaff','#ff44ff'];var c=colors[Math.floor(Math.random()*colors.length)];for(var i=0;i<12;i++){var spark=document.createElement('div');spark.className='spark';var angle=i*30*Math.PI/180;var dist=30+Math.random()*40;spark.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(3+Math.random()*3)+'px;height:'+(3+Math.random()*3)+'px;background:'+c+';box-shadow:0 0 6px '+c+';--tx:'+Math.cos(angle)*dist+'px;--ty:'+Math.sin(angle)*dist+'px';document.getElementById('scene').appendChild(spark);spark.addEventListener('animationend',function(){this.remove()})}}
+document.getElementById('scene').addEventListener('click',function(e){createFirework(e.clientX,e.clientY)});
+setTimeout(function(){createFirework(window.innerWidth*.3,window.innerHeight*.2)},1500);
+setTimeout(function(){createFirework(window.innerWidth*.7,window.innerHeight*.15)},2500);
+setTimeout(function(){createFirework(window.innerWidth*.5,window.innerHeight*.25)},3500);
+</script>
+</body>
+</html>
